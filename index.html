@@ -6,6 +6,7 @@
 <title>Raj Darbar — Wedding Invitation</title>
 <meta name="description" content="A royal palace-garden wedding invitation.">
 <link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="editor.css">
 <link rel="preload" as="image" href="assets/cover.webp">
 <link rel="preload" as="image" href="assets/hero.webp">
 <style>
@@ -417,7 +418,7 @@ footer p{margin-top:8px;letter-spacing:.3em;text-transform:uppercase;font-size:1
         <circle cx="50" cy="86" r="1.8" fill="#b98a3e"/>
       </svg>
       <p class="mantra" lang="sa">श्री गणेशाय नमः</p>
-      <p class="card__line">With the blessings of our elders, we joyfully invite you to celebrate a sacred union.</p>
+      <p class="card__line" id="inviteLine">With the blessings of our elders, we joyfully invite you to celebrate a sacred union.</p>
       <button class="plaque" id="openBtn" type="button">Tap to Open</button>
     </div>
   </div>
@@ -437,12 +438,12 @@ footer p{margin-top:8px;letter-spacing:.3em;text-transform:uppercase;font-size:1
     <div class="hero__veil"></div>
     <div class="hero__names">
       <p class="over">The Wedding Of</p>
-      <h1>Aarav <span class="amp">&amp;</span> Meera</h1>
+      <h1 id="heroNames"><span id="heroGroom">Aarav</span> <span class="amp">&amp;</span> <span id="heroBride">Meera</span></h1>
     </div>
     <div class="scroll-cue">Scroll Down<span>⌄</span></div>
   </section>
 
-  <section class="families" aria-label="The families">
+  <section class="families" data-section="family" aria-label="The families">
     <p class="eyebrow rv">With Love From</p>
     <h2 class="title rv">Our Families</h2>
     <div class="divider rv"><i></i></div>
@@ -453,11 +454,11 @@ footer p{margin-top:8px;letter-spacing:.3em;text-transform:uppercase;font-size:1
       <div class="rod"></div>
       <p class="scroll-bloom" aria-hidden="true">❀</p>
       <div class="scroll-window"><div class="scroll-curl"></div><div class="scroll-sheet"><div class="scroll-inner">
-        <h3>Chi. Aarav Sharma</h3>
+        <h3 id="groomCardName">Chi. Aarav Sharma</h3>
         <p class="rel">Son of</p>
-        <span class="elder">Shri Rajesh Chandra Sharma</span>
+        <span class="elder" id="groomFather">Shri Rajesh Chandra Sharma</span>
         <span class="amp-line">&amp;</span>
-        <span class="elder">Smt. Sunita Sharma</span>
+        <span class="elder" id="groomMother">Smt. Sunita Sharma</span>
         <p class="rel">Grandson of</p>
         <span class="elder">Late Shri Brij Mohan Sharma</span>
         <span class="amp-line">&amp;</span>
@@ -471,11 +472,11 @@ footer p{margin-top:8px;letter-spacing:.3em;text-transform:uppercase;font-size:1
       <div class="rod"></div>
       <p class="scroll-bloom" aria-hidden="true">❀</p>
       <div class="scroll-window"><div class="scroll-curl"></div><div class="scroll-sheet"><div class="scroll-inner">
-        <h3>Kum. Meera Verma</h3>
+        <h3 id="brideCardName">Kum. Meera Verma</h3>
         <p class="rel">Daughter of</p>
-        <span class="elder">Shri Anil Kumar Verma</span>
+        <span class="elder" id="brideFather">Shri Anil Kumar Verma</span>
         <span class="amp-line">&amp;</span>
-        <span class="elder">Smt. Rekha Verma</span>
+        <span class="elder" id="brideMother">Smt. Rekha Verma</span>
         <p class="rel">Granddaughter of</p>
         <span class="elder">Late Shri Hari Prasad Verma</span>
         <span class="amp-line">&amp;</span>
@@ -487,7 +488,7 @@ footer p{margin-top:8px;letter-spacing:.3em;text-transform:uppercase;font-size:1
     </div>
   </section>
 
-  <section class="date-sec" aria-label="The date">
+  <section class="date-sec" data-section="date" aria-label="The date">
     <p class="eyebrow rv">Save The Date</p>
     <h2 class="title rv">The Day We Become One</h2>
     <p class="date-sub rv">Two hearts, one beautiful beginning —<br>reveal the day we say forever.</p>
@@ -504,7 +505,7 @@ footer p{margin-top:8px;letter-spacing:.3em;text-transform:uppercase;font-size:1
 
   <section class="interlude" aria-hidden="true"><picture><source media="(max-width:699px)" srcset="assets/pavilion-portrait-640.webp 640w, assets/pavilion-portrait.webp 1100w" sizes="100vw"><img src="assets/pavilion.webp" srcset="assets/pavilion-1024.webp 1024w, assets/pavilion.webp 2048w" sizes="100vw" alt="" loading="lazy"></picture></section>
 
-  <section class="gallery" aria-label="Our story in pictures">
+  <section class="gallery" data-section="gallery" aria-label="Our story in pictures">
     <div class="head">
       <p class="eyebrow rv">Our Story</p>
       <h2 class="title rv">In Pictures</h2>
@@ -517,13 +518,13 @@ footer p{margin-top:8px;letter-spacing:.3em;text-transform:uppercase;font-size:1
     <p class="swipe-hint">‹ &nbsp;Swipe&nbsp; ›</p>
   </section>
 
-  <section class="ceremonies" aria-label="Ceremonies">
+  <section class="ceremonies" data-section="ceremonies" aria-label="Ceremonies">
     <p class="eyebrow rv">Join Us For</p>
     <h2 class="title rv">The Ceremonies</h2>
     <div id="ceremonyList" class="ceremony-grid"></div>
   </section>
 
-  <section class="closing-scrolls" aria-label="Compliments and a note">
+  <section class="closing-scrolls" data-section="compliments" aria-label="Compliments and a note">
     <div class="scroll-grid">
     <article class="scroll-card">
       <div class="rod"></div>
@@ -565,13 +566,13 @@ footer p{margin-top:8px;letter-spacing:.3em;text-transform:uppercase;font-size:1
   <section class="outro" aria-label="Closing">
     <picture><source media="(max-width:699px)" srcset="assets/closing-portrait-640.webp 640w, assets/closing-portrait.webp 1120w" sizes="100vw"><img src="assets/closing.webp" srcset="assets/closing-1024.webp 1024w, assets/closing.webp 2048w" sizes="100vw" alt="" loading="lazy"></picture>
     <div class="outro__board">
-      <p class="names"><span>Aarav</span><span class="amp">&amp;</span><span>Meera</span></p>
-      <p class="smallcaps">13 Feb 2027 · Jaipur</p>
+      <p class="names" id="boardNames"><span id="boardGroom">Aarav</span><span class="amp">&amp;</span><span id="boardBride">Meera</span></p>
+      <p class="smallcaps" id="boardDate">13 Feb 2027 · Jaipur</p>
       <p class="line">Your presence means the world to us.</p>
     </div>
   </section>
 
-  <section class="rsvp" aria-label="RSVP">
+  <section class="rsvp" data-section="rsvp" aria-label="RSVP">
     <p class="eyebrow rv">Kindly Respond</p>
     <h2 class="title rv">Will You Join Us?</h2>
     <div class="divider rv"><i></i></div>
@@ -601,8 +602,8 @@ footer p{margin-top:8px;letter-spacing:.3em;text-transform:uppercase;font-size:1
   </section>
 
   <footer>
-    <p class="script">Aarav &amp; Meera</p>
-    <p>Raj Darbar · 13 . 02 . 2027</p>
+    <p class="script" id="footerNames">Aarav &amp; Meera</p>
+    <p id="footerDate">Raj Darbar · 13 . 02 . 2027</p>
   </footer>
 </main>
 
@@ -620,7 +621,7 @@ footer p{margin-top:8px;letter-spacing:.3em;text-transform:uppercase;font-size:1
 var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ---------- gallery data ---------- */
-var frames = [
+var frames = window.__rdFrames = [
   {img:"assets/gallery-1.webp", cap:"#thefirstwalk"},
   {img:"assets/gallery-2.webp", cap:"#garlandsofus"},
   {story:"Some stories begin with grand gestures. Ours began with a simple conversation, under a sky full of marigolds."},
@@ -643,7 +644,7 @@ for(var set=0; set<SETS; set++){
     el.style.setProperty("--hang", (66 + (i%3)*16) + "px");
     var inner = f.story
       ? '<div class="body"><div class="mat"><p>'+f.story+'</p></div></div>'
-      : '<div class="body"><div class="mat"><img src="'+f.img+'" srcset="'+f.img.replace(".webp","-640.webp")+' 640w, '+f.img+' 1088w" sizes="(min-width:1100px) 308px, (min-width:700px) 272px, 236px" alt="" loading="lazy"><figcaption>'+f.cap+'</figcaption></div></div>';
+      : '<div class="body"><div class="mat"><img src="'+f.img+'" srcset="'+(f.img.indexOf("data:")===0 ? f.img : f.img.replace(".webp","-640.webp")+" 640w, "+f.img+" 1088w")+'" sizes="(min-width:1100px) 308px, (min-width:700px) 272px, 236px" alt="" loading="lazy"><figcaption>'+f.cap+'</figcaption></div></div>';
     el.innerHTML = '<div class="hook"></div>' +
       '<svg class="cords" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">' +
       '<path class="shadow" d="M50 1 L5 100 M50 1 L95 100"/>' +
@@ -653,8 +654,36 @@ for(var set=0; set<SETS; set++){
   });
 }
 
+window.__rdBuildGallery = function(){
+gTrack.innerHTML = "";
+var SETS = 3;
+for(var set=0; set<SETS; set++){
+  frames.forEach(function(f,i){
+    var el = document.createElement("figure");
+    el.className = "frame" + (f.story ? " story" : "");
+    el.setAttribute("aria-hidden", set===1 ? "false" : "true");
+    el.style.setProperty("--hang", (66 + (i%3)*16) + "px");
+    var inner = f.story
+      ? '<div class="body"><div class="mat"><p>'+f.story+'</p></div></div>'
+      : '<div class="body"><div class="mat"><img src="'+f.img+'" srcset="'+(f.img.indexOf("data:")===0 ? f.img : f.img.replace(".webp","-640.webp")+" 640w, "+f.img+" 1088w")+'" sizes="(min-width:1100px) 308px, (min-width:700px) 272px, 236px" alt="" loading="lazy"><figcaption>'+f.cap+'</figcaption></div></div>';
+    el.innerHTML = '<div class="hook"></div>' +
+      '<svg class="cords" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">' +
+      '<path class="shadow" d="M50 1 L5 100 M50 1 L95 100"/>' +
+      '<path class="rope" d="M50 1 L5 100 M50 1 L95 100"/>' +
+      '<path class="twist" d="M50 1 L5 100 M50 1 L95 100"/></svg>' + inner;
+    gTrack.appendChild(el);
+  });
+}
+
+frameEls = [].slice.call(gTrack.querySelectorAll(".frame"));
+pend = frameEls.map(function(f,i){ var base=i%frames.length;
+  return {el:f, angle:0, vel:0, k:0.011+((base*37)%5)*0.0016,
+    damp:0.030+((base*53)%4)*0.006, gain:0.75+((base*29)%5)*0.16,
+    phase:base*1.37 + Math.floor(i/frames.length)*0.9}; });
+measureGallery();
+};
 /* ---------- ceremonies ---------- */
-var ceremonies = [
+var ceremonies = window.__rdCeremonies = [
   ["Ring Ceremony","ceremony-ring","Sharma Residence, Jaipur","Thu, 11 Feb 2027","7:00 PM"],
   ["Mehendi","ceremony-mehendi","Sharma Residence, Jaipur","Fri, 12 Feb 2027","11:00 AM"],
   ["Haldi","ceremony-haldi","Sharma Residence, Jaipur","Fri, 12 Feb 2027","4:00 PM"],
@@ -675,6 +704,21 @@ ceremonies.forEach(function(c){
   list.appendChild(a);
 });
 
+window.__rdBuildCeremonies = function(){
+var list = document.getElementById("ceremonyList"); list.innerHTML = "";
+ceremonies.forEach(function(c){
+  var a = document.createElement("article");
+  a.className = "c-card rv in";
+  a.innerHTML = '<img src="assets/'+c[1]+'.webp" srcset="assets/'+c[1]+'-560.webp 560w, assets/'+c[1]+'.webp 1024w" sizes="(min-width:1100px) 380px, (min-width:700px) 400px, 86vw" alt="" loading="lazy">' +
+    "<h3>"+c[0]+"</h3>" +
+    '<p class="c-venue">'+c[2]+"</p>" +
+    '<a class="c-map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' +
+      encodeURIComponent(c[2]) + '">⌖ &nbsp;View Map</a>' +
+    '<div class="c-when"><span>'+c[3]+"</span><span>"+c[4]+"</span></div>";
+  list.appendChild(a);
+});
+
+};
 /* ---------- petals ---------- */
 if(!reduced){
   var petals = document.getElementById("petals");
@@ -867,9 +911,19 @@ revealBtn.addEventListener("click",function(){
   if(revealed) return; revealed=true;
   dialSoundInit();
   if(dialAudio && dialAudio.state==="suspended") dialAudio.resume();
-  var pools={ "13":["04","27","09","31","18","06","24","11","29","02","21","13"],
-              "FEB":["JAN","MAR","NOV","JUN","SEP","APR","DEC","AUG","MAY","OCT","JUL","FEB"],
-              "2027":["2026","2030","2028","2031","2029","2033","2026","2032","2028","2030","2029","2027"] };
+  function makePool(final){
+    var pool=[], guard=0;
+    while(pool.length<11 && guard++<200){
+      var v;
+      if(/^\d{4}$/.test(final)) v=String(2026+Math.floor(Math.random()*8));
+      else if(/^\d+$/.test(final)) v=String(1+Math.floor(Math.random()*31)).padStart(2,"0");
+      else v=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"][Math.floor(Math.random()*12)];
+      if(v!==final && pool.indexOf(v)<0) pool.push(v);
+    }
+    pool.push(final); return pool;
+  }
+  var pools={};
+  document.querySelectorAll(".dial-window").forEach(function(w){ pools[w.getAttribute("data-dial")]=makePool(w.getAttribute("data-dial")); });
   var wins=[].slice.call(document.querySelectorAll(".dial-window"));
   var settled=0;
   wins.forEach(function(win,idx){
@@ -1014,6 +1068,7 @@ var calUrl="https://calendar.google.com/calendar/render?action=TEMPLATE" +
   "&dates=20270213T200000/20270213T230000&ctz=Asia/Kolkata" +
   "&details="+encodeURIComponent("Wedding ceremony of Aarav Sharma and Meera Verma.") +
   "&location="+encodeURIComponent("The Grand Palace, Jaipur");
+window.__rdModalData = null;
 var modalData={
   ig:'<h3>Follow Along</h3><p>Share your moments with <b>#AaravWedsMeera</b> and follow the celebrations.</p>' +
      '<a class="modal__btn" href="https://www.instagram.com/" target="_blank" rel="noopener">Open Instagram</a>',
@@ -1025,7 +1080,7 @@ var modalData={
 };
 document.querySelectorAll("[data-modal]").forEach(function(btn){
   btn.addEventListener("click",function(){
-    modalContent.innerHTML=modalData[btn.getAttribute("data-modal")];
+    modalContent.innerHTML=(window.__rdModalData||modalData)[btn.getAttribute("data-modal")];
     modal.classList.add("show");
   });
 });
@@ -1058,7 +1113,10 @@ document.getElementById("rsvpForm").addEventListener("submit",function(e){
   document.getElementById("rsvpFields").style.display="none";
   document.getElementById("rsvpThanks").style.display="block";
 });
+window.__rdOpenGate = openGate;
+window.__rdMusic = music;
 })();
 </script>
+<script src="editor.js"></script>
 </body>
 </html>
