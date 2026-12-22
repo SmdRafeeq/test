@@ -131,11 +131,11 @@ section{position:relative}
   transform:translateY(-50%);background:radial-gradient(circle at 35% 30%,var(--gold-pale),var(--gold) 60%,#7d5a22);
   box-shadow:0 3px 8px rgba(0,0,0,.35)}
 .rod::before{left:-8px}.rod::after{right:-8px}
-.scroll-window{position:relative;height:0;overflow:hidden}
+.scroll-window{position:relative;height:0;overflow:hidden;will-change:height}
 .scroll-curl{position:absolute;left:14px;right:14px;bottom:0;height:52px;z-index:2;pointer-events:none;opacity:0;
   background:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.10) 38%,rgba(0,0,0,.42) 78%,rgba(236,217,172,.28) 96%,rgba(0,0,0,.55) 100%)}
 .scroll-card.opening .scroll-curl{opacity:1}
-.scroll-inner{opacity:0}
+.scroll-inner{opacity:0;will-change:opacity}
 .scroll-card.open .scroll-inner{opacity:1}
 .scroll-bloom{text-align:center;color:var(--gold);font-size:22px;letter-spacing:.7em;text-indent:.7em;
   height:0;overflow:hidden;opacity:0;transition:opacity .6s ease}
@@ -173,18 +173,18 @@ section{position:relative}
 .date-sub{font-style:italic;font-size:20px;color:#7a4b2e;margin-top:10px}
 .burst-petal{position:absolute;width:12px;height:16px;border-radius:92% 3px 92% 3px;pointer-events:none;z-index:5;
   background:radial-gradient(ellipse at 30% 30%,#f6cdd6,#e59cae 55%,#cf7d94)}
-.plaque-dial .cap{letter-spacing:.34em;text-transform:uppercase;font-size:10.5px;color:var(--gold-bright)}
+.plaque-dial .cap{letter-spacing:.2em;text-indent:.2em;text-transform:uppercase;font-size:10px;color:var(--gold-bright);white-space:nowrap}
 .dial-window{height:72px;overflow:hidden;margin-top:10px;
   -webkit-mask-image:linear-gradient(180deg,transparent,#000 28%,#000 72%,transparent);
   mask-image:linear-gradient(180deg,transparent,#000 28%,#000 72%,transparent)}
 .dial-strip{transition:transform 3.1s cubic-bezier(.08,.72,.12,1);will-change:transform}
 .dial-strip div{height:72px;display:flex;align-items:center;justify-content:center;
-  font-family:var(--numeral);font-size:38px;font-weight:700;letter-spacing:.06em;
+  font-family:var(--numeral);font-size:clamp(23px,7vw,34px);font-weight:700;letter-spacing:.015em;white-space:nowrap;padding:0 3px;
   font-variant-numeric:lining-nums tabular-nums;
   background:linear-gradient(180deg,#fdf6dd 8%,var(--gold-pale) 42%,var(--gold-bright) 72%,#a87f35 100%);
   -webkit-background-clip:text;background-clip:text;color:transparent;
   filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}
-.dial-blank{height:72px;display:flex;align-items:center;justify-content:center;font-family:var(--numeral);font-size:34px;color:rgba(236,217,172,.65)}
+.dial-blank{height:72px;display:flex;align-items:center;justify-content:center;font-family:var(--numeral);font-size:30px;color:rgba(236,217,172,.65)}
 .reveal-btn{margin-top:30px;border:1px solid var(--gold-bright);color:var(--gold-pale);
   background:linear-gradient(180deg,var(--maroon-soft),var(--maroon-deep));
   padding:14px 44px;font-size:16.5px;letter-spacing:.24em;text-transform:uppercase;border-radius:999px;
@@ -262,15 +262,19 @@ section{position:relative}
 
 /* ---------- OUTRO / RSVP ---------- */
 .outro{position:relative}
-.outro img{width:100%;aspect-ratio:.92;object-fit:cover}
-.outro__board{position:absolute;top:12%;right:4%;width:min(66%,430px);text-align:center;padding:26px 20px 24px;
-  background:rgba(250,243,227,.88);border:1px solid var(--gold);border-radius:18px;
-  box-shadow:0 22px 46px rgba(61,10,21,.35),inset 0 0 0 5px rgba(250,243,227,.6),inset 0 0 0 6px rgba(185,138,62,.55);
-  backdrop-filter:blur(3px)}
-.outro__board .names{font-family:var(--ending);font-size:clamp(34px,9.2vw,64px);color:var(--maroon);line-height:1.08;letter-spacing:.01em;white-space:nowrap}
-.outro__board .amp{color:var(--gold);font-size:.72em}
-.outro__board .smallcaps{margin-top:6px;letter-spacing:.13em;white-space:nowrap;text-transform:uppercase;font-size:9.5px;color:var(--gold);font-weight:600}
-.outro__board .line{margin-top:12px;font-style:italic;font-size:clamp(16px,4.4vw,20px);line-height:1.45;color:#6b3a24}
+.outro img{width:100%;aspect-ratio:1120/1280;object-fit:cover}
+/* Text written directly ON the easel board in the artwork — no panel/frame.
+   Coordinates match the blank board in closing-portrait.webp. */
+.outro__board{position:absolute;left:40.8%;top:18%;width:40%;height:38%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;transform:rotate(-1.4deg);background:none;border:none;box-shadow:none}
+.outro__board .names{font-family:var(--ending);font-size:clamp(30px,8.8vw,46px);color:var(--maroon);
+  line-height:1.04;letter-spacing:.01em;text-shadow:0 1px 0 rgba(250,243,227,.7)}
+.outro__board .names span{display:block}
+.outro__board .amp{color:var(--gold);font-size:.58em;line-height:.9}
+.outro__board .smallcaps{margin-top:9px;letter-spacing:.06em;max-width:68%;text-transform:uppercase;
+  font-size:clamp(8.5px,2.5vw,11px);color:#8a5a1e;font-weight:600;line-height:1.7}
+.outro__board .line{margin-top:8px;font-style:italic;font-size:clamp(13px,3.6vw,16px);line-height:1.35;color:#6b3a24;max-width:64%}
 .rsvp{padding:72px 26px 60px;background:linear-gradient(180deg,var(--cream),var(--cream-deep))}
 .rsvp-card{max-width:410px;margin:34px auto 0;background:var(--cream);border:1px solid var(--gold);
   border-radius:22px;padding:36px 28px 34px;box-shadow:0 24px 48px rgba(61,10,21,.22),
@@ -283,7 +287,7 @@ section{position:relative}
   padding:13px 15px;outline:none}
 .rsvp-card input:focus,.rsvp-card textarea:focus{border-color:var(--maroon)}
 .pills{display:flex;gap:9px}
-.pills button{flex:1;padding:11px 0;border-radius:999px;border:1px solid var(--gold);
+.pills button{flex:1;padding:14px 0;min-height:50px;border-radius:999px;border:1px solid var(--gold);
   background:transparent;color:var(--maroon);font-size:16.5px;font-weight:600}
 .pills button.sel{background:linear-gradient(180deg,var(--maroon-soft),var(--maroon-deep));color:var(--gold-pale)}
 .stepper{display:flex;align-items:center;gap:20px}
@@ -298,7 +302,7 @@ section{position:relative}
 .rsvp-thanks .big{font-family:var(--script);font-size:46px;color:var(--maroon)}
 .rsvp-thanks p{font-size:19px;font-style:italic;line-height:1.55;color:#6b3a24;margin-top:10px}
 footer{padding:34px 20px 44px;text-align:center;background:var(--maroon-deep);color:var(--gold-pale)}
-footer .script{font-family:var(--ending);font-size:48px;color:var(--cream);line-height:1.1}
+footer .script{font-family:var(--numeral);font-weight:600;font-size:clamp(24px,6vw,34px);letter-spacing:.2em;text-indent:.2em;text-transform:uppercase;color:var(--gold-pale);line-height:1.35;text-shadow:0 0 22px rgba(217,178,106,.35)}
 footer p{margin-top:8px;letter-spacing:.3em;text-transform:uppercase;font-size:10.5px;color:var(--gold-bright)}
 
 /* ---------- MODAL ---------- */
@@ -320,6 +324,14 @@ footer p{margin-top:8px;letter-spacing:.3em;text-transform:uppercase;font-size:1
 
 /* ---------- TABLET ---------- */
 @media(min-width:700px){
+  .hero__veil{background:linear-gradient(180deg,rgba(250,243,227,.62),rgba(250,243,227,.28) 30%,transparent 52%,transparent 70%,rgba(61,10,21,.22))}
+  .hero__names{z-index:3}
+  .hero__names::before{content:"";position:absolute;left:50%;top:46%;width:min(1060px,96vw);height:340px;
+    transform:translate(-50%,-50%);pointer-events:none;
+    background:radial-gradient(ellipse 62% 58% at 50% 50%,rgba(250,243,227,.88) 0%,rgba(250,243,227,.62) 42%,rgba(250,243,227,.24) 68%,transparent 82%)}
+  .hero__names .over{position:relative;color:#4a0d18;text-shadow:0 1px 0 rgba(250,243,227,.95),0 0 18px rgba(250,243,227,.95)}
+  .hero__names h1{position:relative;color:#4a0d18;
+    text-shadow:0 2px 0 rgba(250,243,227,.85),0 0 26px rgba(250,243,227,.98),0 0 64px rgba(250,243,227,.9),0 6px 22px rgba(61,10,21,.28)}
   .card{width:min(560px,88vw)}
   .ganesh{width:108px;height:108px}
   .hero__names h1{font-size:clamp(84px,13vw,118px)}
@@ -328,12 +340,18 @@ footer p{margin-top:8px;letter-spacing:.3em;text-transform:uppercase;font-size:1
   .scroll-card{max-width:520px}
   .plaques{max-width:560px;gap:20px}
   .dial-window,.dial-strip div,.dial-blank{height:84px}
-  .dial-strip div{font-size:50px}
+  .dial-strip div{font-size:44px}
   .interlude img{aspect-ratio:16/10}
   .frame{width:272px}
   .ceremony-grid{display:grid;grid-template-columns:1fr 1fr;gap:34px;max-width:860px;margin:44px auto 0}
   .c-card{margin:0;max-width:none}
-  .outro img{aspect-ratio:16/10}
+  .outro img{aspect-ratio:2048/1280}
+  /* landscape artwork: blank board sits right of centre */
+  .outro__board{left:63.5%;top:23.5%;width:18.5%;height:35%;transform:rotate(-1deg)}
+  .outro__board .names{font-size:clamp(38px,4.6vw,60px)}
+  .outro__board .smallcaps{font-size:clamp(9px,1vw,11.5px);letter-spacing:.14em}
+  .outro__board .line{max-width:68%}
+  .outro__board .line{font-size:clamp(15px,1.9vw,19px)}
   .rsvp-card{max-width:540px}
 }
 /* ---------- DESKTOP ---------- */
@@ -349,15 +367,14 @@ footer p{margin-top:8px;letter-spacing:.3em;text-transform:uppercase;font-size:1
   .closing-scrolls .scroll-grid{align-items:start}
   .plaques{max-width:680px;gap:26px}
   .dial-window,.dial-strip div,.dial-blank{height:96px}
-  .dial-strip div{font-size:58px}
+  .dial-strip div{font-size:50px}
   .date-sec .motif{width:300px;height:148px}
   .interlude img{aspect-ratio:21/9}
   .frame{width:308px}
   .g-track{gap:44px;padding:0 22px}
   .ceremony-grid{grid-template-columns:repeat(3,1fr);max-width:1240px;gap:38px}
   .ceremonies{padding-left:44px;padding-right:44px}
-  .outro img{aspect-ratio:21/10}
-  .outro__board{top:16%;right:7%}
+  .outro img{aspect-ratio:2048/1280}
   .actions .action-row{gap:54px}
   .action{width:92px;height:92px}
   .action-labels{gap:54px}
@@ -545,8 +562,8 @@ footer p{margin-top:8px;letter-spacing:.3em;text-transform:uppercase;font-size:1
   <section class="outro" aria-label="Closing">
     <picture><source media="(max-width:699px)" srcset="assets/closing-portrait-640.webp 640w, assets/closing-portrait.webp 1120w" sizes="100vw"><img src="assets/closing.webp" srcset="assets/closing-1024.webp 1024w, assets/closing.webp 2048w" sizes="100vw" alt="" loading="lazy"></picture>
     <div class="outro__board">
-      <p class="names">Aarav <span class="amp">&amp;</span> Meera</p>
-      <p class="smallcaps">13 · February · 2027 · Jaipur</p>
+      <p class="names"><span>Aarav</span><span class="amp">&amp;</span><span>Meera</span></p>
+      <p class="smallcaps">13 Feb 2027 · Jaipur</p>
       <p class="line">Your presence means the world to us.</p>
     </div>
   </section>
@@ -559,13 +576,9 @@ footer p{margin-top:8px;letter-spacing:.3em;text-transform:uppercase;font-size:1
       <div id="rsvpFields">
         <label for="guestName">Your Name</label>
         <input type="text" id="guestName" required placeholder="e.g. Priya Sharma" autocomplete="name">
-        <label>Vivaah · Sat 13 Feb</label>
-        <div class="pills" data-event="Vivaah">
-          <button type="button" class="sel">Joyfully Yes</button><button type="button">Maybe</button><button type="button">Regretfully No</button>
-        </div>
-        <label>Reception · Sun 14 Feb</label>
-        <div class="pills" data-event="Reception">
-          <button type="button" class="sel">Joyfully Yes</button><button type="button">Maybe</button><button type="button">Regretfully No</button>
+        <label>Will You Be Joining Us?</label>
+        <div class="pills" id="attendingPills">
+          <button type="button" class="sel" data-attending="yes">Joyfully Yes</button><button type="button" data-attending="no">Regretfully No</button>
         </div>
         <label>Guests Coming</label>
         <div class="stepper">
@@ -573,7 +586,7 @@ footer p{margin-top:8px;letter-spacing:.3em;text-transform:uppercase;font-size:1
           <output id="guestCount">2</output>
           <button type="button" id="plus" aria-label="More guests">+</button>
         </div>
-        <label for="guestMsg">Message For The Couple</label>
+        <label for="guestMsg">Message For The Couple <span style="letter-spacing:.05em;text-transform:none">(optional)</span></label>
         <textarea id="guestMsg" rows="3" placeholder="Your blessings and wishes…"></textarea>
         <button class="rsvp-submit" type="submit">Send RSVP ❀</button>
       </div>
@@ -706,10 +719,13 @@ document.querySelectorAll(".rv").forEach(function(el){ io.observe(el); });
    the paper's bottom edge on every frame. Rod stripes roll with travel. */
 var scrollQueue=[], scrollBusy=false;
 function easeScroll(t){
-  /* gentle start, long smooth unroll, tiny settle overshoot at the end */
-  if(t<0.86){ var u=t/0.86; return 0.965*(1-Math.pow(1-u,3)); }
-  var v=(t-0.86)/0.14;
-  return 0.965 + 0.035*Math.sin(v*Math.PI*0.5) + Math.sin(v*Math.PI)*0.006;
+  /* buttery unroll: easeInOutCubic body, then a soft landing.
+     Monotonic throughout, so the rod never jerks or reverses. */
+  if(t<0.9){ var u=t/0.9;
+    var e=0.5-0.5*Math.cos(Math.PI*u); /* easeInOutSine: no mid-rush */
+    return 0.972*e; }
+  var v=(t-0.9)/0.1;
+  return 0.972 + 0.028*(1-Math.pow(1-v,3));
 }
 function openScrollCard(card, done){
   var win=card.querySelector(".scroll-window"),
@@ -725,14 +741,14 @@ function openScrollCard(card, done){
     card.classList.add("in","open"); card.classList.remove("opening");
     card.setAttribute("data-progress","1"); done(); return;
   }
-  var DUR=2300, t0=null;
+  var DUR=2850, t0=null;
   function frame(ts){
     if(t0===null) t0=ts;
     var t=Math.min(1,(ts-t0)/DUR), p=easeScroll(t);
     var h=Math.max(0,Math.min(fullH, p*fullH));
     win.style.height=h.toFixed(1)+"px";               /* paper edge */
     rodB.style.backgroundPosition="0 "+(-h*0.9).toFixed(1)+"px, 0 0"; /* rod rolls as it travels */
-    inner.style.opacity=String(Math.max(0,Math.min(1,(p-0.18)/0.55)));
+    var fo=Math.max(0,Math.min(1,(p-0.22)/0.6)); inner.style.opacity=String(fo*fo*(3-2*fo));
     card.setAttribute("data-progress",p.toFixed(3));
     if(t<1){ requestAnimationFrame(frame); }
     else{
@@ -793,18 +809,32 @@ function dialSoundInit(){
 function soundAllowed(){
   return dialAudio && !reduced && !musicBtn.classList.contains("muted");
 }
+var tickNoise=null;
 function playTick(speed){
   if(!soundAllowed()) return;
   var t=dialAudio.currentTime;
-  var osc=dialAudio.createOscillator(), g=dialAudio.createGain(),
-      f=dialAudio.createBiquadFilter();
-  osc.type="square"; osc.frequency.value=1500+Math.min(900,speed*2600);
-  f.type="bandpass"; f.frequency.value=2400; f.Q.value=6;
-  var vol=0.018+Math.min(0.05,speed*0.09);
+  /* mechanical counter click: short noise burst + body knock, clearly audible */
+  if(!tickNoise){
+    tickNoise=dialAudio.createBuffer(1,Math.floor(dialAudio.sampleRate*0.05),dialAudio.sampleRate);
+    var ch=tickNoise.getChannelData(0);
+    for(var i=0;i<ch.length;i++) ch[i]=(Math.random()*2-1)*Math.pow(1-i/ch.length,1.6);
+  }
+  var src=dialAudio.createBufferSource(); src.buffer=tickNoise;
+  var nf=dialAudio.createBiquadFilter(); nf.type="bandpass";
+  nf.frequency.value=2100+Math.min(1300,speed*3200); nf.Q.value=1.1;
+  var ng=dialAudio.createGain();
+  var nvol=0.16+Math.min(0.22,speed*0.34);
+  ng.gain.setValueAtTime(nvol,t);
+  ng.gain.exponentialRampToValueAtTime(0.0001,t+0.045);
+  src.connect(nf); nf.connect(ng); ng.connect(dialAudio.destination);
+  src.start(t); src.stop(t+0.055);
+  var osc=dialAudio.createOscillator(), g=dialAudio.createGain();
+  osc.type="triangle"; osc.frequency.value=820+Math.min(620,speed*1700);
+  var vol=0.07+Math.min(0.11,speed*0.18);
   g.gain.setValueAtTime(vol,t);
-  g.gain.exponentialRampToValueAtTime(0.0001,t+0.035);
-  osc.connect(f); f.connect(g); g.connect(dialAudio.destination);
-  osc.start(t); osc.stop(t+0.045);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+0.04);
+  osc.connect(g); g.connect(dialAudio.destination);
+  osc.start(t); osc.stop(t+0.05);
   dialTicks++;
 }
 function playSettle(final){
@@ -814,7 +844,7 @@ function playSettle(final){
   var o1=dialAudio.createOscillator(), g1=dialAudio.createGain();
   o1.type="sine"; o1.frequency.setValueAtTime(190,t);
   o1.frequency.exponentialRampToValueAtTime(85,t+0.16);
-  g1.gain.setValueAtTime(0.14,t);
+  g1.gain.setValueAtTime(0.26,t);
   g1.gain.exponentialRampToValueAtTime(0.0001,t+0.22);
   o1.connect(g1); g1.connect(dialAudio.destination);
   o1.start(t); o1.stop(t+0.24);
@@ -824,7 +854,7 @@ function playSettle(final){
     o.type="sine"; o.frequency.value=fr;
     var st=t+0.02+i*0.07;
     g.gain.setValueAtTime(0.0001,st);
-    g.gain.exponentialRampToValueAtTime(final?0.075:0.05,st+0.02);
+    g.gain.exponentialRampToValueAtTime(final?0.13:0.09,st+0.02);
     g.gain.exponentialRampToValueAtTime(0.0001,st+(final?1.1:0.7));
     o.connect(g); g.connect(dialAudio.destination);
     o.start(st); o.stop(st+1.2);
@@ -844,6 +874,17 @@ revealBtn.addEventListener("click",function(){
     strip.className="dial-strip"; strip.style.transition="none";
     pools[final].forEach(function(v){ var d=document.createElement("div"); d.textContent=v; strip.appendChild(d); });
     win.innerHTML=""; win.appendChild(strip);
+    (function fitDial(){
+      var plaque=win.closest(".plaque-dial"), maxW=plaque.clientWidth-30, size=parseFloat(getComputedStyle(strip.children[0]).fontSize);
+      var widest=0;
+      [].forEach.call(strip.children,function(d){
+        var r=document.createRange(); r.selectNodeContents(d);
+        widest=Math.max(widest,r.getBoundingClientRect().width); });
+      if(widest>maxW && widest>0){
+        size=Math.max(18,Math.floor(size*maxW/widest));
+        [].forEach.call(strip.children,function(d){ d.style.fontSize=size+"px"; });
+      }
+    })();
     var itemH=strip.children[0].offsetHeight||72;
     var total=itemH*(pools[final].length-1);
     var DUR=reduced?60:(2600+idx*550), t0=null, lastIndex=0, lastP=0;
@@ -852,10 +893,10 @@ revealBtn.addEventListener("click",function(){
       var t=Math.min(1,(ts-t0)/DUR);
       var p=1-Math.pow(1-t,4); /* easeOutQuart: fast spin, long settle */
       strip.style.transform="translateY(-"+(total*p).toFixed(1)+"px)";
-      var index=Math.floor(p*(pools[final].length-1));
+      var index=Math.floor(p*(pools[final].length-1)*4); /* counter clicks, 4 per value */
       if(index!==lastIndex){
         var speed=Math.abs(p-lastP)*8;
-        for(var k=lastIndex;k<index;k++) playTick(Math.max(0.25,speed));
+        for(var k=lastIndex;k<index;k++) playTick(Math.max(0.3,speed));
         lastIndex=index;
       }
       lastP=p;
@@ -927,12 +968,14 @@ var pend=frameEls.map(function(f,i){
           phase:base*1.37 + Math.floor(i/frames.length)*0.9};
 });
 var lastOffset=gOffset;
-window.__gallery={get offset(){return gOffset;}, get setWidth(){return setWidth;},
+window.__gallery={get offset(){return gOffset;}, get setWidth(){return setWidth;}, get velocity(){return gVel;}, get dragging(){return dragging;},
   dragBy:function(px){ gOffset+=px; }};
 (function swingLoop(){
   if(!dragging){
+    /* NO auto-move: frames stay still until the user drags/swipes.
+       Release inertia decays, then the gallery rests exactly in place. */
     gOffset+=gVel; gVel*=0.94;
-    if(galleryVisible && !reduced && Math.abs(gVel)<0.35) gOffset+=0.32; /* gentle endless drift */
+    if(Math.abs(gVel)<0.04) gVel=0;
   }
   if(setWidth>0){
     while(gOffset>=setWidth*2) gOffset-=setWidth;
@@ -1003,9 +1046,12 @@ document.getElementById("minus").addEventListener("click",function(){ if(count>1
 document.getElementById("rsvpForm").addEventListener("submit",function(e){
   e.preventDefault();
   var name=document.getElementById("guestName").value.trim();
-  if(name) document.getElementById("thanksLine").textContent=
+  var attending=document.querySelector("#attendingPills button.sel");
+  var joining=!attending||attending.getAttribute("data-attending")==="yes";
+  if(name) document.getElementById("thanksLine").textContent= joining ?
     "Thank you, "+name+". Your reply for "+count+" guest"+(count>1?"s":"")+
-    " has been received with love. We look forward to celebrating with you.";
+    " has been received with love. We look forward to celebrating with you." :
+    "Thank you, "+name+". You will be missed, and your blessings mean the world to us.";
   document.getElementById("rsvpFields").style.display="none";
   document.getElementById("rsvpThanks").style.display="block";
 });
